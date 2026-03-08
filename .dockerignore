@@ -1,0 +1,16 @@
+.git
+.gitignore
+.Rproj.user
+.DS_Store
+.Rhistory
+.RData
+*.Rproj
+*.log
+*.tmp
+tmp/
+temp/
+rsconnect/
+renv/library/
+renv/staging/
+renv/cache/
+node_modules/
