@@ -2,7 +2,13 @@ FROM rocker/shiny:latest
 
 WORKDIR /app
 
-# Install only the R packages required by this app (no renv.lock in repo).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libcurl4-openssl-dev \
+    libssl-dev \
+    libxml2-dev \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN R -e "install.packages(c('shiny','shinythemes','plotly','dplyr','tidyr','ggplot2','readr','stringi','tibble','markdown'), repos='https://cloud.r-project.org')"
 
 COPY . /app
